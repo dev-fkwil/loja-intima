@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Loja virtual de moda íntima feminina.">
+  <title>Sua Loja | Moda íntima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Atendimento personalizado • Consulte as opções de entrega</div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Início da loja">
+      <span class="brand-symbol">I</span>
+      <span><strong id="brandName">Sua Loja</strong><small>MODA ÍNTIMA</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">A loja</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="cart-trigger" id="openCart" type="button" aria-label="Abrir carrinho">
+      <span class="cart-icon">♧</span><span class="cart-label">Sacola</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">MODA ÍNTIMA FEMININA</span>
+        <h1>Seu conforto.<br><em>Sua essência.</em></h1>
+        <p id="heroTagline">Conforto, beleza e cuidado em cada detalhe.</p>
+        <a class="primary-button" href="#produtos">Conheça os produtos <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Composição abstrata em tons rosados">
+        <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+        <div class="hero-stamp"><span>feito para</span><strong>você</strong><small>com carinho</small></div>
+        <div class="hero-orbit"></div>
+      </div>
+      <div class="hero-bottom-note"><span>01 / 03</span><span>PEÇAS ESCOLHIDAS COM CUIDADO</span></div>
+    </section>
+
+    <section class="benefits" aria-label="Diferenciais">
+      <div><span class="benefit-icon">✧</span><strong>Escolha com carinho</strong><small>Peças selecionadas para você</small></div>
+      <div><span class="benefit-icon">♡</span><strong>Atendimento próximo</strong><small>Converse diretamente com a loja</small></div>
+      <div><span class="benefit-icon">⌂</span><strong>Entrega a combinar</strong><small>Consulte disponibilidade e valores</small></div>
+    </section>
+
+    <section class="products-section section-wrap" id="produtos">
+      <div class="section-heading">
+        <div><span class="eyebrow">NOSSA SELEÇÃO</span><h2>Encontre sua <em>peça favorita</em></h2></div>
+        <p>Veja os produtos disponíveis e monte sua sacola.</p>
+      </div>
+      <div class="product-toolbar">
+        <div class="category-filters" id="categoryFilters"><button class="filter-chip active" data-category="todos">Todos</button></div>
+        <label class="search-box"><span>⌕</span><input id="searchProducts" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="empty-products"><span>♡</span><h3>Estamos preparando a vitrine</h3><p>Os produtos cadastrados pela loja aparecerão aqui.</p></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="about-mark">I</div>
+      <div class="about-copy"><span class="eyebrow">UM POUCO SOBRE NÓS</span><h2>Mais que uma escolha.<br><em>Um momento seu.</em></h2><p id="aboutText">Uma loja feita para valorizar conforto, cuidado e praticidade. Escolha suas peças e finalize o pedido diretamente por aqui.</p></div>
+      <div class="about-side-note">CONFORTO<br>EM TODOS OS<br>DETALHES <span>✧</span></div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contato">
+      <div><span class="eyebrow">FALE COM A GENTE</span><h2>Estamos por <em>aqui.</em></h2><p>Tem dúvidas sobre produtos, tamanhos ou entrega? Entre em contato.</p></div>
+      <div class="contact-card">
+        <div><small>RESPONSÁVEL</small><strong id="ownerName">Grete Soares Valério</strong></div>
+        <div><small>ENDEREÇO</small><strong id="storeAddress">Giuseppe Zuliane, 445 - Harmonia</strong></div>
+        <div><small>ENTREGA</small><strong id="deliveryInfo">Consulte as opções e os valores de entrega pelo WhatsApp.</strong></div>
+        <a class="whatsapp-link" id="whatsappLink" href="https://wa.me/5517988381891" target="_blank" rel="noopener">Conversar pelo WhatsApp <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="brand-symbol">I</span><span><strong id="footerBrandName">Sua Loja</strong><small>MODA ÍNTIMA</small></span></a><p>© <span id="year"></span> <span id="footerStoreName">Sua Loja</span>. Todos os direitos reservados.</p><small>Desenvolvido por dev-fkwil</small></footer>
+
+  <div class="dialog-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sua sacola" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">SEU PEDIDO</span><h2>Sua sacola</h2></div><button class="icon-button" id="closeCart" type="button" aria-label="Fechar sacola">×</button></div>
+    <div class="cart-content" id="cartContent">
+      <div class="cart-empty"><span>♡</span><h3>Sua sacola está vazia</h3><p>Adicione seus produtos favoritos para continuar.</p></div>
+    </div>
+    <div class="cart-summary" id="cartSummary" hidden>
+      <div class="summary-line"><span>Subtotal</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <small>Entrega e pagamento serão combinados com a loja.</small>
+      <button class="primary-button full-button" id="continueCheckout" type="button">Continuar para identificação <span>→</span></button>
+    </div>
+    <form class="checkout-form" id="checkoutForm" hidden>
+      <button class="back-to-cart" id="backToCart" type="button">← Voltar à sacola</button>
+      <span class="eyebrow">ÚLTIMA ETAPA</span><h2>Seus dados</h2>
+      <p>Não é necessário criar uma conta. Preencha os dados para enviar seu pedido.</p>
+      <label>Nome completo<input name="name" autocomplete="name" required maxlength="100" placeholder="Como podemos te chamar?"></label>
+      <label>Telefone / WhatsApp<input name="phone" autocomplete="tel" required maxlength="30" placeholder="(00) 00000-0000"></label>
+      <label>Endereço para entrega<input name="address" autocomplete="street-address" required maxlength="250" placeholder="Rua, número, bairro e cidade"></label>
+      <label>Forma de pagamento<select name="payment"><option value="Combinar pelo WhatsApp">Combinar pelo WhatsApp</option><option value="Pix (a confirmar com a loja)">Pix (a confirmar com a loja)</option><option value="Dinheiro (a combinar)">Dinheiro (a combinar)</option></select></label>
+      <label>Observações <span class="optional">(opcional)</span><textarea name="notes" rows="3" maxlength="600" placeholder="Tamanho, cor ou alguma informação para a loja..."></textarea></label>
+      <div class="checkout-total"><span>Total dos produtos</span><strong id="checkoutTotal">R$ 0,00</strong></div>
+      <button class="primary-button full-button" type="submit" id="sendOrder">Enviar pedido <span>→</span></button>
+      <small class="privacy-note">Seus dados serão usados para atender este pedido.</small>
+    </form>
+    <div class="order-success" id="orderSuccess" hidden><span class="success-icon">✓</span><span class="eyebrow">PEDIDO ENVIADO</span><h2>Obrigada!</h2><p>Seu pedido foi registrado com sucesso.</p><div class="order-number" id="successOrderNumber"></div><p class="success-help">A loja poderá entrar em contato para confirmar os detalhes.</p><a class="whatsapp-link" id="successWhatsApp" href="#" target="_blank" rel="noopener">Enviar resumo pelo WhatsApp ↗</a><button class="text-button" id="finishOrder" type="button">Voltar para a loja</button></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

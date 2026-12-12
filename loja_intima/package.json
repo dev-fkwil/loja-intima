@@ -1,0 +1,9 @@
+{
+  "name": "loja-intima-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loja virtual com painel administrativo e pedidos persistentes",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

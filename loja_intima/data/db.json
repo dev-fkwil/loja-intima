@@ -1,0 +1,12 @@
+{
+  "store": {
+    "name": "Sua Loja",
+    "tagline": "Conforto, beleza e cuidado em cada detalhe.",
+    "owner": "Grete Soares Valério",
+    "phone": "17 988381891",
+    "address": "Giuseppe Zuliane, 445 - Harmonia",
+    "deliveryInfo": "Consulte as opções e os valores de entrega pelo WhatsApp."
+  },
+  "products": [],
+  "orders": []
+}

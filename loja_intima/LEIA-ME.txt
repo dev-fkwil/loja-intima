@@ -1,0 +1,63 @@
+LOJA VIRTUAL + PAINEL ADMINISTRATIVO
+Desenvolvido por dev-fkwil
+
+O QUE VEM NO PROJETO
+- Loja para clientes: http://localhost:3000/
+- Painel administrativo: http://localhost:3000/admin
+- Carrinho e finalização de pedido sem criar conta.
+- Pedidos salvos no mesmo banco de dados usado pelo painel.
+- Cadastro, edição e retirada de produtos, com foto, preço de venda e custo.
+- Indicadores de faturamento e lucro estimado.
+- Edição do nome e das informações públicas da loja.
+- Alteração da senha administrativa.
+
+COMO ABRIR NO WINDOWS
+1. Instale o Node.js LTS pelo site https://nodejs.org (se ainda não estiver instalado).
+2. Extraia a pasta do projeto para um local do computador.
+3. Dê dois cliques em run.bat.
+4. Quando aparecer a mensagem de que a loja está online, abra no navegador:
+   Loja:   http://localhost:3000/
+   Admin:  http://localhost:3000/admin
+5. Entre no painel com a senha inicial: admin123
+6. No painel, abra “Informações da loja” e altere a senha em “Alterar senha do painel”.
+7. Cadastre os produtos e confira as informações da loja antes de divulgar o endereço.
+
+COMO ABRIR NO LINUX
+1. Instale Node.js LTS.
+2. Abra o terminal dentro desta pasta.
+3. Execute: chmod +x run.sh
+4. Execute: ./run.sh
+5. Acesse os mesmos endereços localhost acima.
+
+DADOS JÁ CONFIGURADOS
+Responsável: Grete Soares Valério
+Telefone: 17 988381891
+Endereço: Giuseppe Zuliane, 445 - Harmonia
+Criador: dev-fkwil
+Nome da loja: “Sua Loja” é apenas provisório. Troque pelo nome definitivo no painel.
+
+COMO FUNCIONA O LUCRO
+O faturamento soma o valor dos pedidos que não estão cancelados. O lucro estimado subtrai o custo cadastrado de cada unidade vendida. Cadastre o custo real de cada produto para que o cálculo tenha utilidade. Despesas extras, taxas, embalagens e frete não estão incluídos.
+
+PAGAMENTO E ENTREGA
+O site registra o pedido, mas NÃO processa pagamentos. Pix, dinheiro e outras formas aparecem como opções para combinar com a loja. A entrega também deve ser combinada com o cliente.
+
+ARQUIVOS IMPORTANTES
+- data/db.json: informações da loja, produtos e pedidos.
+- data/admin.json: hash da senha administrativa.
+- public/uploads/: fotos enviadas no cadastro de produtos.
+Faça cópias de segurança desses arquivos/pasta regularmente. Não apague data/db.json nem public/uploads se quiser preservar os dados.
+
+ANTES DE COLOCAR NA INTERNET
+Esta é uma versão inicial para rodar localmente e testar o funcionamento. Para receber pedidos publicamente, hospede o projeto em um servidor Node.js com HTTPS, domínio, backups e configuração de segurança adequada. Não exponha o computador pessoal diretamente à internet. A senha inicial deve ser alterada antes de qualquer divulgação.
+
+
+PUBLICAÇÃO NA INTERNET (RAILWAY)
+1. Envie os arquivos desta pasta para um repositório GitHub.
+2. Na Railway, crie um projeto a partir desse repositório.
+3. Adicione um Volume ao serviço com Mount Path: /app/data
+4. Crie as variáveis NODE_ENV=production e ADMIN_PASSWORD=uma_senha_forte_e_exclusiva
+5. Comando de início: npm start
+6. Em Networking, gere um domínio. Loja e admin ficam no mesmo domínio; o painel fica em /admin.
+
+O volume /app/data guarda pedidos, configuração, senha e fotos. Não apague o volume e mantenha backups. Não publique usando a senha padrão admin123.

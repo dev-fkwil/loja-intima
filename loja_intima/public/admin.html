@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Painel administrativo | Loja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <section class="login-screen" id="loginScreen">
+    <div class="login-decoration"><span class="login-monogram">I</span><p>GESTÃO DA SUA LOJA</p></div>
+    <form class="login-card" id="loginForm">
+      <span class="eyebrow">ÁREA RESTRITA</span>
+      <h1>Bem-vinda<br><em>de volta.</em></h1>
+      <p>Entre com a senha administrativa para gerenciar a loja.</p>
+      <label>Senha administrativa<input type="password" name="password" required autocomplete="current-password" placeholder="Digite sua senha"></label>
+      <button class="admin-primary" type="submit" id="loginButton">Entrar no painel <span>→</span></button>
+      <small class="login-error" id="loginError" role="alert"></small>
+      <a class="back-store-link" href="/">← Voltar para a loja</a>
+    </form>
+  </section>
+
+  <div class="admin-app" id="adminApp" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="admin-brand" href="/admin"><span class="admin-brand-mark">I</span><span><strong id="sidebarStoreName">Sua Loja</strong><small>PAINEL ADMINISTRATIVO</small></span></a>
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav class="side-nav">
+        <button class="side-link active" data-section="dashboard"><span>▦</span>Visão geral</button>
+        <button class="side-link" data-section="orders"><span>▤</span>Pedidos <b class="nav-count" id="navOrdersCount">0</b></button>
+        <button class="side-link" data-section="products"><span>◇</span>Produtos</button>
+        <button class="side-link" data-section="settings"><span>⚙</span>Informações da loja</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">↗ Visualizar loja</a><button id="logoutButton" type="button">⇥ Sair do painel</button><small>Desenvolvido por dev-fkwil</small></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu">☰</button><div><span class="topbar-kicker">PAINEL DE CONTROLE</span><strong id="pageTitle">Visão geral</strong></div><div class="topbar-right"><span class="admin-status-dot"></span><span>Loja conectada</span><a href="/" target="_blank" rel="noopener" class="view-store-button">Ver loja ↗</a></div></header>
+
+      <section class="admin-section active" id="section-dashboard">
+        <div class="section-intro"><div><span class="eyebrow">RESUMO DO NEGÓCIO</span><h1>Visão geral</h1><p>Acompanhe os pedidos e os resultados da loja.</p></div><button class="subtle-button" id="refreshButton" type="button">↻ Atualizar dados</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>FATURAMENTO REGISTRADO</span><span class="stat-icon rose">R$</span></div><strong id="statRevenue">R$ 0,00</strong><small>Pedidos não cancelados</small></article>
+          <article class="stat-card"><div class="stat-top"><span>LUCRO ESTIMADO</span><span class="stat-icon green">↗</span></div><strong id="statProfit">R$ 0,00</strong><small>Venda menos custo dos produtos</small></article>
+          <article class="stat-card"><div class="stat-top"><span>PEDIDOS EM ABERTO</span><span class="stat-icon gold">▤</span></div><strong id="statOpenOrders">0</strong><small>Aguardando andamento</small></article>
+          <article class="stat-card"><div class="stat-top"><span>PRODUTOS ATIVOS</span><span class="stat-icon lilac">◇</span></div><strong id="statProducts">0</strong><small>Itens disponíveis na vitrine</small></article>
+        </div>
+        <div class="dashboard-lower">
+          <div class="panel-card recent-panel"><div class="panel-heading"><div><span class="eyebrow">MOVIMENTAÇÃO</span><h2>Pedidos recentes</h2></div><button class="text-link" data-go="orders" type="button">Ver todos →</button></div><div id="recentOrders" class="recent-orders"><div class="loading-state">Carregando pedidos...</div></div></div>
+          <div class="panel-card quick-panel"><span class="eyebrow">ATALHOS</span><h2>O que deseja fazer?</h2><button class="quick-action" data-go="products" type="button"><span class="quick-icon">＋</span><span><strong>Adicionar produto</strong><small>Cadastre uma nova peça na vitrine</small></span><b>→</b></button><button class="quick-action" data-go="settings" type="button"><span class="quick-icon">⚙</span><span><strong>Editar informações</strong><small>Atualize contato e dados da loja</small></span><b>→</b></button><div class="profit-note">O lucro é uma estimativa baseada no preço de venda e no custo cadastrado de cada produto. Despesas extras não estão incluídas.</div></div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="section-orders">
+        <div class="section-intro"><div><span class="eyebrow">ACOMPANHAMENTO</span><h1>Pedidos</h1><p>Consulte os dados dos clientes e atualize o andamento de cada pedido.</p></div><button class="subtle-button" id="refreshOrders" type="button">↻ Atualizar</button></div>
+        <div class="orders-toolbar"><div class="orders-summary" id="ordersSummary">0 pedidos cadastrados</div><select id="orderFilter" aria-label="Filtrar pedidos"><option value="todos">Todos os pedidos</option><option value="novo">Novos</option><option value="confirmado">Confirmados</option><option value="enviado">Enviados</option><option value="concluido">Concluídos</option><option value="cancelado">Cancelados</option></select></div>
+        <div class="orders-list" id="ordersList"><div class="loading-state">Carregando pedidos...</div></div>
+      </section>
+
+      <section class="admin-section" id="section-products">
+        <div class="section-intro"><div><span class="eyebrow">CATÁLOGO</span><h1>Produtos</h1><p>Adicione, edite ou retire itens da vitrine da loja.</p></div><button class="admin-primary compact" id="newProductButton" type="button">＋ Novo produto</button></div>
+        <div class="product-editor panel-card" id="productEditor" hidden>
+          <div class="panel-heading"><div><span class="eyebrow">CADASTRO</span><h2 id="productFormTitle">Adicionar produto</h2></div><button class="close-editor" id="cancelProduct" type="button">×</button></div>
+          <form id="productForm" class="product-form">
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <label class="wide-field">Nome do produto<input name="name" required maxlength="100" placeholder="Ex.: Conjunto em renda"></label>
+              <label>Categoria<input name="category" maxlength="60" placeholder="Ex.: Conjuntos"></label>
+              <label>Preço de venda (R$)<input name="price" type="number" min="0.01" max="10000000" step="0.01" required placeholder="0,00"></label>
+              <label>Custo do produto (R$)<input name="cost" type="number" min="0" max="10000000" step="0.01" required value="0" placeholder="0,00"><small>Usado para calcular o lucro estimado.</small></label>
+              <label class="wide-field">Descrição<textarea name="description" rows="3" maxlength="600" placeholder="Detalhes, tecido, tamanhos disponíveis..."></textarea></label>
+              <label class="wide-field image-upload-label">Foto do produto<input name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>JPG, PNG, WEBP ou GIF. Tamanho máximo: 2 MB.</small><span id="currentImageName" class="file-name">Nenhuma imagem selecionada</span></label>
+            </div>
+            <div class="form-actions"><button class="subtle-button" id="cancelProductBottom" type="button">Cancelar</button><button class="admin-primary" type="submit" id="saveProductButton">Salvar produto</button></div>
+            <p class="form-feedback" id="productFeedback" role="status"></p>
+          </form>
+        </div>
+        <div class="catalog-toolbar"><span id="productCountLabel">0 produtos</span><input id="productSearch" type="search" placeholder="Buscar produto..."></div>
+        <div class="admin-products-grid" id="adminProductsGrid"><div class="empty-admin-state">Nenhum produto cadastrado ainda. Clique em “Novo produto” para começar.</div></div>
+      </section>
+
+      <section class="admin-section" id="section-settings">
+        <div class="section-intro"><div><span class="eyebrow">IDENTIDADE E CONTATO</span><h1>Informações da loja</h1><p>Esses dados serão exibidos na loja dos clientes.</p></div></div>
+        <div class="settings-layout">
+          <form class="panel-card settings-card" id="storeForm"><div class="panel-heading"><div><span class="eyebrow">DADOS PÚBLICOS</span><h2>Informações principais</h2></div></div>
+            <label>Nome da loja<input name="name" required maxlength="80" placeholder="Defina o nome da loja"></label>
+            <label>Frase de apresentação<input name="tagline" maxlength="160" placeholder="Ex.: Conforto, beleza e cuidado em cada detalhe."></label>
+            <label>Nome do responsável<input name="owner" maxlength="100"></label>
+            <label>Telefone / WhatsApp<input name="phone" maxlength="30" placeholder="DDD + número"></label>
+            <label>Endereço<input name="address" maxlength="250"></label>
+            <label>Informações de entrega<textarea name="deliveryInfo" rows="3" maxlength="300" placeholder="Como funciona a entrega ou retirada?"></textarea></label>
+            <div class="form-actions"><button class="admin-primary" type="submit">Salvar informações</button></div><p class="form-feedback" id="storeFeedback" role="status"></p>
+          </form>
+          <form class="panel-card settings-card password-card" id="passwordForm"><div class="panel-heading"><div><span class="eyebrow">SEGURANÇA</span><h2>Alterar senha do painel</h2></div></div><p class="settings-help">Use uma senha com pelo menos 8 caracteres. Ao alterar, será necessário entrar novamente.</p>
+            <label>Senha atual<input name="currentPassword" type="password" required autocomplete="current-password"></label>
+            <label>Nova senha<input name="newPassword" type="password" required minlength="8" autocomplete="new-password"></label>
+            <label>Repita a nova senha<input name="confirmPassword" type="password" required minlength="8" autocomplete="new-password"></label>
+            <div class="form-actions"><button class="admin-primary" type="submit">Atualizar senha</button></div><p class="form-feedback" id="passwordFeedback" role="status"></p>
+          </form>
+        </div>
+      </section>
+      <footer class="admin-footer">Sistema de gestão da loja <span>•</span> Desenvolvido por dev-fkwil</footer>
+    </main>
+  </div>
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>
